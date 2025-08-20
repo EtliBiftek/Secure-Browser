@@ -1,0 +1,31 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>PifoSecureBrowser</RootNamespace>
+    <PlatformTarget>x64</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <AssemblyName>Pifo Secure Browser(I guess)</AssemblyName>
+    <AssemblyTitle>Pifo Secure Browser(I guess)</AssemblyTitle>
+    <Product>Pifo Secure Browser(I guess)</Product>
+    <Company>Pifo (Source Code Dev)</Company>
+    <Authors>Pifo (Source Code Dev)</Authors>
+    <Description>Pifo tarafından geliştirilen açık kaynaklı güvenli tarayıcı.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CefSharp.Wpf.NETCore" Version="*" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="Assets\**\*">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+</Project>

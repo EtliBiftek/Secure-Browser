@@ -1,0 +1,56 @@
+﻿<Window x:Class="PifoSecureBrowser.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:PifoSecureBrowser"
+        mc:Ignorable="d"
+        Title="Pifo Secure Browser(I guess)" Height="700" Width="1100"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="None" AllowsTransparency="True" PreviewKeyDown="OnWindowPreviewKeyDown">
+    <Border CornerRadius="14" BorderBrush="#242938" BorderThickness="1" Background="{StaticResource BgBrush}">
+        <DockPanel>
+            <!-- Üst başlık/başlık çubuğu -->
+            <Grid DockPanel.Dock="Top" Height="44" Background="#12151D" MouseLeftButtonDown="OnDragWindow">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Navigasyon ve adres çubuğu -->
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="10,0" Grid.Column="0">
+                    <Button Content="⟵" Width="34" Click="OnBackClick"/>
+                    <Button Content="⟶" Width="34" Click="OnForwardClick"/>
+                    <Button Content="⟳" Width="34" Click="OnRefreshClick"/>
+                    <Button Content="⌂" Width="34" Click="OnHomeClick"/>
+                </StackPanel>
+
+                <DockPanel Grid.Column="1" VerticalAlignment="Center">
+                    <TextBox Name="AddressBar" Height="34" Margin="6,0" KeyDown="OnAddressBarKeyDown"/>
+                </DockPanel>
+
+                <!-- Pencere kontrol butonları -->
+                <StackPanel Orientation="Horizontal" Grid.Column="2" VerticalAlignment="Center" Margin="0,0,8,0">
+                    <Button Content="+ Sekme" Width="90" Click="OnNewTabClick"/>
+                    <Button Content="—" Width="40" Click="OnMinimizeClick"/>
+                    <Button Content="☐" Width="40" Click="OnMaximizeRestoreClick"/>
+                    <Button Content="✕" Width="40" Click="OnExitClick"/>
+                </StackPanel>
+            </Grid>
+
+            <!-- Sekmeler (içerik buraya doldurulur) -->
+            <Grid>
+                <TabControl Name="Tabs" SelectionChanged="OnTabSelectionChanged" Margin="10,6,10,10" TabStripPlacement="Top"/>
+                <!-- Sağ üst bildirim -->
+                <Border Name="StartupToast" Visibility="Collapsed"
+                        HorizontalAlignment="Right" VerticalAlignment="Top"
+                        Background="#233D2B" BorderBrush="#2E7D32" BorderThickness="1"
+                        CornerRadius="8" Margin="0,16,16,0" Opacity="0.0">
+                    <TextBlock Text="Tüm Kısayolları Görüntülemek İçin F12 Tuşuna Bas"
+                               Foreground="#C8FACC" Padding="12,8" FontWeight="SemiBold"/>
+                </Border>
+            </Grid>
+        </DockPanel>
+    </Border>
+</Window>

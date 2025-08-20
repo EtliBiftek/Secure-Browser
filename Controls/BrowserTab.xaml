@@ -1,0 +1,10 @@
+<UserControl x:Class="PifoSecureBrowser.Controls.BrowserTab"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:cefSharp="clr-namespace:CefSharp.Wpf;assembly=CefSharp.Wpf">
+    <Grid>
+        <cefSharp:ChromiumWebBrowser Name="Browser" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Margin="0"/>
+    </Grid>
+ </UserControl>
+
+

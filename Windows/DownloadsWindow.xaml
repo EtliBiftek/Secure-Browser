@@ -1,0 +1,28 @@
+<Window x:Class="PifoSecureBrowser.Windows.DownloadsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="İndirilenler" Height="220" Width="520" WindowStartupLocation="CenterOwner"
+        Background="#12151D" Foreground="#EDEDED">
+    <Border Margin="10" Padding="12" BorderBrush="#242938" BorderThickness="1" CornerRadius="10">
+        <DockPanel>
+            <TextBlock DockPanel.Dock="Top" Text="İndirme" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,10"/>
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <TextBlock Name="FileNameText" Grid.Row="0" Text="Dosya" FontSize="14"/>
+                <TextBlock Name="StatsText" Grid.Row="1" Margin="0,6,0,0" Text="0 MB / 0 MB (0.0 MB/sn)"/>
+                <ProgressBar Name="Progress" Grid.Row="2" Height="16" Margin="0,8,0,0" Minimum="0" Maximum="100"/>
+                <StackPanel Grid.Row="3" Orientation="Horizontal" Margin="0,10,0,0">
+                    <Button Content="Klasörü Aç" Click="OnOpenFolderClick" Margin="0,0,8,0"/>
+                    <Button Content="Yenile" Click="OnRefreshClick"/>
+                </StackPanel>
+            </Grid>
+        </DockPanel>
+    </Border>
+</Window>
+
+
